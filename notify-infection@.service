@@ -1,0 +1,17 @@
+[Unit]
+Description=Notify on AUR malware check failure
+# No queremos que esto a su vez dispare nada en cadena
+Requisite=
+
+[Service]
+Type=oneshot
+ExecStart=/opt/aur-check/notify.sh %i
+User=root
+StandardOutput=journal
+StandardError=journal
+
+# Hardening minimo - solo necesita leer journal y golpear la red
+ProtectSystem=strict
+ProtectHome=read-only
+NoNewPrivileges=true
+PrivateTmp=true

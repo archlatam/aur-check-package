@@ -1,0 +1,21 @@
+[Unit]
+Description=AUR Malware Check (Atomic Arch campaign)
+After=network-online.target
+Wants=network-online.target
+OnFailure=notify-infection@%N.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/aur-check
+ExecStart=/opt/aur-check/run-and-notify.sh
+User=root
+StandardOutput=journal
+StandardError=journal
+
+# Hardening - necesita root para /sys/fs/bpf y pacman.log,
+# asi que no se puede aislar tanto como un servicio tipico
+ProtectHome=read-only
+ProtectSystem=strict
+ReadWritePaths=/opt/aur-check
+NoNewPrivileges=true
+PrivateTmp=true
